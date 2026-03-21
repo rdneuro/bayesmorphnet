@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesmorphnet"
+version = "0.1.0"
+description = "Bayesian Morphometric Similarity Networks with full uncertainty propagation through graph-theoretic metrics."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Velho Mago (rdneuro)", email = "rdneuro@github.com"},
+]
+keywords = [
+    "morphometric-similarity-network", "bayesian-inference",
+    "brain-networks", "graph-theory", "uncertainty-quantification",
+    "epilepsy", "neuroimaging", "pymc", "networkx",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "nibabel>=5.0",
+    "networkx>=3.1",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "tqdm>=4.65",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+full = [
+    "pymc>=5.10",
+    "arviz>=0.17",
+    "pytensor>=2.18",
+    "numpyro>=0.13",
+    "jax[cpu]>=0.4",
+    "pyvista>=0.42",
+    "corticalfields>=0.1",
+]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "ruff>=0.1"]
+
+[project.urls]
+Homepage = "https://github.com/rdneuro/bayesmorphnet"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
